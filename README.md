@@ -149,7 +149,3 @@ python eval\run_eval.py --output eval\last_eval_report.json
 - Citation-graph enrichment to annotate overruled / distinguished relationships automatically.
 
 ---
-
-## Cloud Deployment
-
-See [`docs/azure-container-apps-runbook.md`](docs/azure-container-apps-runbook.md) for the step-by-step Azure Container Apps deployment runbook (`min-replicas 0` scale-to-zero, Azure secret refs, `pgvector` Flexible Server setup, `$10` budget alert, and smoke tests).
