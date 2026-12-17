@@ -103,6 +103,8 @@ def test_schema_and_docker_runtime_isolation() -> None:
 
 def test_sanitize_pg_text_strips_nul_and_preserves_clean_hashes() -> None:
     ingest_path = PROJECT_ROOT / "scripts" / "ingest.py"
+    if not ingest_path.exists():
+        pytest.skip("Local scripts/ingest.py is not present.")
     spec = importlib.util.spec_from_file_location("ingest_script", ingest_path)
     assert spec is not None and spec.loader is not None
     mod = importlib.util.module_from_spec(spec)

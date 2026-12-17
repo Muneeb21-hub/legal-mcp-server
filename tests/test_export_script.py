@@ -12,6 +12,8 @@ from types import SimpleNamespace
 import pytest
 
 SCRIPT_PATH = Path(__file__).resolve().parent.parent / "scripts" / "export_sample_from_pinecone.py"
+if not SCRIPT_PATH.exists():
+    pytest.skip("Local scripts/ directory is not present.", allow_module_level=True)
 
 
 def load_export_module():

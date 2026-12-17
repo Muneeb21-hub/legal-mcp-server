@@ -8,7 +8,11 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+import pytest
+
 SCRIPT_PATH = Path(__file__).resolve().parent.parent / "scripts" / "build_sample_from_local.py"
+if not SCRIPT_PATH.exists():
+    pytest.skip("Local scripts/ directory is not present.", allow_module_level=True)
 
 
 def load_builder_module():

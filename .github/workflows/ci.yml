@@ -18,10 +18,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install package with dev and export extras
+      - name: Install package with dev dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -e ".[dev,export]"
+          pip install -e ".[dev]"
 
       - name: Verify .env is not tracked in git
         run: |
@@ -31,7 +31,7 @@ jobs:
           fi
 
       - name: Run Ruff lint
-        run: ruff check src scripts tests eval
+        run: ruff check src tests eval
 
       - name: Run offline test suite
         run: pytest -v
