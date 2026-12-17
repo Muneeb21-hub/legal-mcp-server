@@ -1,0 +1,11 @@
+# Runtime dependencies (pgvector + local nomic-embed-text only; no Pinecone/Firestore).
+# For full local dev + Step 1 offline export, run: pip install -e ".[dev,export]"
+mcp>=1.6.0
+pydantic>=2.7.0
+pydantic-settings>=2.3.0
+psycopg[binary]>=3.2.0
+pgvector>=0.3.6
+fastembed>=0.4.0
+uvicorn>=0.30.0
+starlette>=0.40.0
+python-dotenv>=1.0.1

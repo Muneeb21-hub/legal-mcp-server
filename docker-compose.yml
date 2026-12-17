@@ -1,0 +1,50 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: legal-mcp-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-legal_mcp}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-legal_mcp_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-legal_mcp}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-legal_mcp} -d ${POSTGRES_DB:-legal_mcp}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: legal-mcp-server
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-legal_mcp}:${POSTGRES_PASSWORD:-legal_mcp_dev_password}@db:5432/${POSTGRES_DB:-legal_mcp}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-nomic-ai/nomic-embed-text-v1.5-Q}
+      EMBEDDING_DIM: "768"
+      EVIDENCE_THRESHOLD: ${EVIDENCE_THRESHOLD:-0.28}
+      RRF_K: "60"
+      MAX_RESULTS_PER_SEARCH: "10"
+      DAILY_RATE_LIMIT: "30"
+      MCP_API_KEYS: ${MCP_API_KEYS:-}
+      CACHE_TTL_SECONDS: ${CACHE_TTL_SECONDS:-3600}
+      CACHE_MAX_SIZE: ${CACHE_MAX_SIZE:-512}
+      LOG_QUERY_TEXT: "false"
+      HOST: "0.0.0.0"
+      PORT: "8000"
+    volumes:
+      - model_cache:/app/.cache
+
+volumes:
+  pgdata:
+  model_cache:

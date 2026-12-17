@@ -1,0 +1,223 @@
+{
+  "model": "nomic-ai/nomic-embed-text-v1.5-Q",
+  "evidence_threshold": 0.28,
+  "rrf_k": 60,
+  "limit": 5,
+  "hit_rate": 0.8889,
+  "mrr": 0.7778,
+  "non_refusal_rate": 1.0,
+  "refusal_accuracy": 1.0,
+  "citation_accuracy": 1.0,
+  "answerable": [
+    {
+      "id": "q01_qta_landlord_need",
+      "expected": "PLD 2010 Qta 33",
+      "sufficient_evidence": true,
+      "top_score": 0.7607,
+      "rank": null,
+      "hit": false,
+      "rr": 0.0,
+      "returned": [
+        "CLC 2017 347",
+        "MLD 2021 1180",
+        "MLD 2018 1466",
+        "YLR 2012 148",
+        "2025 SCP 54"
+      ],
+      "latency_ms": 2875.8
+    },
+    {
+      "id": "q02_qta_consecutive_sentences",
+      "expected": "PLD 2010 Quetta 7",
+      "sufficient_evidence": true,
+      "top_score": 0.8371,
+      "rank": 1,
+      "hit": true,
+      "rr": 1.0,
+      "returned": [
+        "PLD 2010 QUETTA 7",
+        "2018 SCMR 418",
+        "2026 PHC 6840",
+        "2026 SCP 87",
+        "PLD 2019 SC 43"
+      ],
+      "latency_ms": 2925.0
+    },
+    {
+      "id": "q03_qta_arms_license",
+      "expected": "YLR 2010 1044",
+      "sufficient_evidence": true,
+      "top_score": 0.7197,
+      "rank": 1,
+      "hit": true,
+      "rr": 1.0,
+      "returned": [
+        "YLR 2010 1044",
+        "PLD 2017 SC 173",
+        "2025 PLJ PESH. 206",
+        "MLD 2022 1151",
+        "2022 SCMR 1583"
+      ],
+      "latency_ms": 2568.2
+    },
+    {
+      "id": "q04_lhc_custody_media",
+      "expected": "2025 LHC 5858",
+      "sufficient_evidence": true,
+      "top_score": 0.3989,
+      "rank": 2,
+      "hit": true,
+      "rr": 0.5,
+      "returned": [
+        "2025 LHC 8551",
+        "2025 LHC 5858"
+      ],
+      "latency_ms": 2809.4
+    },
+    {
+      "id": "q05_lhc_procurement_rule56",
+      "expected": "2024 LHC 1028",
+      "sufficient_evidence": true,
+      "top_score": 0.8517,
+      "rank": 1,
+      "hit": true,
+      "rr": 1.0,
+      "returned": [
+        "2024 LHC 1028",
+        "2026 SCP 213",
+        "PLD 2022 BALOCHISTAN 103",
+        "2025 SCP 448",
+        "2024 LHC 5811"
+      ],
+      "latency_ms": 2535.1
+    },
+    {
+      "id": "q06_lhc_banking_limitation",
+      "expected": "2018 C L D 1027",
+      "sufficient_evidence": true,
+      "top_score": 0.8937,
+      "rank": 2,
+      "hit": true,
+      "rr": 0.5,
+      "returned": [
+        "CLD 2023 247",
+        "2018 C L D 1027",
+        "2026 PLJ PESH. 36",
+        "2018 C L D 1036",
+        "PLD 2018 SC 322"
+      ],
+      "latency_ms": 3082.4
+    },
+    {
+      "id": "q07_phc_article_175a",
+      "expected": "2022 PLD Pesh 206",
+      "sufficient_evidence": true,
+      "top_score": 0.9126,
+      "rank": 1,
+      "hit": true,
+      "rr": 1.0,
+      "returned": [
+        "2022 PLD PESH 206",
+        "2023 SCP 150",
+        "PLD 2021 BALOCHISTAN 9",
+        "PLD 2024 SC 925",
+        "2024 LHC 4742"
+      ],
+      "latency_ms": 2683.4
+    },
+    {
+      "id": "q08_sc_illegal_dispossession",
+      "expected": "PLD 2011 SC 181",
+      "sufficient_evidence": true,
+      "top_score": 0.752,
+      "rank": 1,
+      "hit": true,
+      "rr": 1.0,
+      "returned": [
+        "PLD 2011 SC 181",
+        "PCRLJ 2016 1877",
+        "PCRLJ 2025 1403",
+        "MLD 2022 630",
+        "PLD 2011 QUETTA 76"
+      ],
+      "latency_ms": 2788.8
+    },
+    {
+      "id": "q09_sc_nov3_judges",
+      "expected": "PLD 2009 SC 879",
+      "sufficient_evidence": true,
+      "top_score": 0.715,
+      "rank": 1,
+      "hit": true,
+      "rr": 1.0,
+      "returned": [
+        "PLD 2009 SC 879",
+        "PLD 2019 SC 719",
+        "PLD 2023 SC 643",
+        "PLD 2023 SC 720",
+        "2025 LHC 5954"
+      ],
+      "latency_ms": 3157.0
+    }
+  ],
+  "refusal": [
+    {
+      "id": "r01_sourdough_bread",
+      "sufficient_evidence": false,
+      "top_score": 0.0509,
+      "hits_count": 0,
+      "passed": true,
+      "latency_ms": 2165.7
+    },
+    {
+      "id": "r02_california_dmv",
+      "sufficient_evidence": false,
+      "top_score": 0.1577,
+      "hits_count": 0,
+      "passed": true,
+      "latency_ms": 2194.9
+    },
+    {
+      "id": "r03_quantum_qubits",
+      "sufficient_evidence": false,
+      "top_score": 0.176,
+      "hits_count": 0,
+      "passed": true,
+      "latency_ms": 2335.7
+    },
+    {
+      "id": "r04_nasa_artemis",
+      "sufficient_evidence": false,
+      "top_score": 0.047,
+      "hits_count": 0,
+      "passed": true,
+      "latency_ms": 2296.5
+    }
+  ],
+  "citation": [
+    {
+      "id": "c01_verify_normalized_sc",
+      "citation": "P.L.D. 2011 SC 181",
+      "exists": true,
+      "matched_citation": "PLD 2011 SC 181",
+      "passed": true,
+      "latency_ms": 2115.8
+    },
+    {
+      "id": "c02_verify_exact_clc",
+      "citation": "2024 CLC 1648",
+      "exists": true,
+      "matched_citation": "2024 CLC 1648",
+      "passed": true,
+      "latency_ms": 2077.7
+    },
+    {
+      "id": "c03_verify_missing_future",
+      "citation": "PLD 2099 SC 9999",
+      "exists": false,
+      "matched_citation": null,
+      "passed": true,
+      "latency_ms": 2086.2
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "legal-mcp-server"
+version = "0.1.0"
+description = "Retrieval-only Pakistani Legal Research MCP Server using pgvector hybrid search (nomic-embed-text + Postgres BM25, RRF k=60)."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=1.6.0",
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.3.0",
+    "psycopg[binary]>=3.2.0",
+    "pgvector>=0.3.6",
+    "fastembed>=0.4.0",
+    "uvicorn>=0.30.0",
+    "starlette>=0.40.0",
+    "python-dotenv>=1.0.1",
+]
+
+[project.optional-dependencies]
+export = [
+    "pinecone>=5.0.0",
+    "tqdm>=4.66.0",
+]
+dev = [
+    "pytest>=8.2.0",
+    "pytest-asyncio>=0.24.0",
+    "httpx>=0.27.0",
+    "ruff>=0.6.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

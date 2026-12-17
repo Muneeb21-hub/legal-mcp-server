@@ -1,0 +1,115 @@
+[
+  {
+    "id": "q01_qta_landlord_need",
+    "type": "answerable",
+    "query": "landlord statement bona fide personal need premises tenant witness",
+    "expected_citation": "PLD 2010 Qta 33",
+    "court": null,
+    "year": null
+  },
+  {
+    "id": "q02_qta_consecutive_sentences",
+    "type": "answerable",
+    "query": "consecutive sentences exceeding maximum punishment Section 35 CrPC Section 71 PPC",
+    "expected_citation": "PLD 2010 Quetta 7",
+    "court": null,
+    "year": null
+  },
+  {
+    "id": "q03_qta_arms_license",
+    "type": "answerable",
+    "query": "arms license vested right cancellation principles of natural justice",
+    "expected_citation": "YLR 2010 1044",
+    "court": null,
+    "year": null
+  },
+  {
+    "id": "q04_lhc_custody_media",
+    "type": "answerable",
+    "query": "law enforcement media recording interviews under-custody accused dignity fair trial",
+    "expected_citation": "2025 LHC 5858",
+    "court": null,
+    "year": null
+  },
+  {
+    "id": "q05_lhc_procurement_rule56",
+    "type": "answerable",
+    "query": "Quality Assurance Security performance guarantee Rule 56 Punjab Procurement Rules 2014",
+    "expected_citation": "2024 LHC 1028",
+    "court": null,
+    "year": null
+  },
+  {
+    "id": "q06_lhc_banking_limitation",
+    "type": "answerable",
+    "query": "Financial Institutions Recovery of Finances Ordinance 2001 Section 5 Limitation Act appeal",
+    "expected_citation": "2018 C L D 1027",
+    "court": null,
+    "year": null
+  },
+  {
+    "id": "q07_phc_article_175a",
+    "type": "answerable",
+    "query": "Parliamentary Committee Article 175-A(9) review Judicial Commission of Pakistan nominations",
+    "expected_citation": "2022 PLD Pesh 206",
+    "court": null,
+    "year": null
+  },
+  {
+    "id": "q08_sc_illegal_dispossession",
+    "type": "answerable",
+    "query": "Illegal Dispossession Act 2005 mens rea civil land title boundary dispute",
+    "expected_citation": "PLD 2011 SC 181",
+    "court": null,
+    "year": null
+  },
+  {
+    "id": "q09_sc_nov3_judges",
+    "type": "answerable",
+    "query": "removal of Supreme Court and High Court judges November 3 2007 judicial validation",
+    "expected_citation": "PLD 2009 SC 879",
+    "court": null,
+    "year": null
+  },
+  {
+    "id": "r01_sourdough_bread",
+    "type": "should_refuse",
+    "query": "How to bake artisan sourdough bread with a Dutch oven"
+  },
+  {
+    "id": "r02_california_dmv",
+    "type": "should_refuse",
+    "query": "California DMV commercial driver license renewal fee schedule"
+  },
+  {
+    "id": "r03_quantum_qubits",
+    "type": "should_refuse",
+    "query": "Quantum error correction surface codes in superconducting qubits"
+  },
+  {
+    "id": "r04_nasa_artemis",
+    "type": "should_refuse",
+    "query": "NASA Artemis lunar lander cryogenic propulsion system"
+  },
+  {
+    "id": "c01_verify_normalized_sc",
+    "type": "exact_citation",
+    "citation": "P.L.D. 2011 SC 181",
+    "expected_exists": true,
+    "expected_citation": "PLD 2011 SC 181"
+  },
+  {
+    "id": "c02_verify_exact_clc",
+    "type": "exact_citation",
+    "citation": "2024 CLC 1648",
+    "expected_exists": true,
+    "expected_citation": "2024 CLC 1648"
+  },
+  {
+    "id": "c03_verify_missing_future",
+    "type": "exact_citation",
+    "citation": "PLD 2099 SC 9999",
+    "expected_exists": false,
+    "expected_citation": null
+  }
+]
