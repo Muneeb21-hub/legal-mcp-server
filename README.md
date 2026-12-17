@@ -10,14 +10,14 @@ A public, **retrieval-only** Model Context Protocol (MCP) server for Pakistani c
 
 ```mermaid
 flowchart LR
-    C["MCP Clients (Claude Desktop, Cursor, AI Connect)"] -->|POST /mcp + X-API-Key| M["ApiKeyAuthMiddleware (SHA-256)"]
+    C["MCP Clients (Claude Desktop, Cursor, AI Connect)"] -->|"POST /mcp + X-API-Key"| M["ApiKeyAuthMiddleware (SHA-256)"]
     M --> L["DailyRateLimiter (30/day/key) + ResponseCache (TTL LRU)"]
     L --> S["MCPServer (Streamable HTTP, 4 Tools)"]
-    S -->|search_query: 768-dim ONNX| E["LocalNomicEmbedder (nomic-ai/nomic-embed-text-v1.5-Q)"]
-    E -->|Top-40 Cosine HNSW| DB[("PostgreSQL 16 + pgvector")]
-    S -->|Top-120 -> Coverage-Weighted Top-40| DB
+    S -->|"search_query: 768-dim ONNX"| E["LocalNomicEmbedder (nomic-ai/nomic-embed-text-v1.5-Q)"]
+    E -->|"Top-40 Cosine HNSW"| DB[("PostgreSQL 16 + pgvector")]
+    S -->|"Top-120 -> Coverage-Weighted Top-40"| DB
     DB --> F["RRF (k=60) + Evidence Gate (threshold=0.28)"]
-    F -->|>= 0.28: Ranked Hits / < 0.28: Refusal| C
+    F -->|"Score >= 0.28: Ranked Hits / Score < 0.28: Refusal"| C
 ```
 
 ---
