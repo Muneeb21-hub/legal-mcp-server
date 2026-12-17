@@ -10,7 +10,8 @@ COPY pyproject.toml requirements.txt README.md ./
 COPY src ./src
 
 RUN pip install --no-cache-dir -r requirements.txt \
-    && pip install --no-cache-dir --no-deps .
+    && pip install --no-cache-dir --no-deps . \
+    && python -c "from fastembed import TextEmbedding; TextEmbedding('nomic-ai/nomic-embed-text-v1.5-Q')"
 
 EXPOSE 8000
 
