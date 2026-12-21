@@ -7,6 +7,20 @@ name = "legal-mcp-server"
 version = "0.1.0"
 description = "Retrieval-only Pakistani Legal Research MCP Server using pgvector hybrid search (nomic-embed-text + Postgres BM25, RRF k=60)."
 readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Muneeb Nasir" }]
+keywords = ["mcp", "model-context-protocol", "legal", "rag", "pgvector", "pakistan"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Legal Industry",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
 requires-python = ">=3.11"
 dependencies = [
     "mcp>=1.6.0",
@@ -19,6 +33,13 @@ dependencies = [
     "starlette>=0.40.0",
     "python-dotenv>=1.0.1",
 ]
+
+[project.urls]
+Homepage = "https://github.com/Muneeb21-hub/legal-mcp-server"
+Repository = "https://github.com/Muneeb21-hub/legal-mcp-server"
+Issues = "https://github.com/Muneeb21-hub/legal-mcp-server/issues"
+Privacy = "https://github.com/Muneeb21-hub/legal-mcp-server/blob/main/PRIVACY.md"
+Security = "https://github.com/Muneeb21-hub/legal-mcp-server/blob/main/SECURITY.md"
 
 [project.optional-dependencies]
 export = [

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.github.Muneeb21-hub/legal-mcp-server",
+  "title": "Pakistani Legal Research MCP Server",
+  "description": "Retrieval-only hybrid RAG MCP server over a stratified 1,200-judgment sample of Pakistani court judgments (pgvector + BM25, RRF k=60, local nomic-embed-text-v1.5-Q, evidence-threshold refusal).",
+  "version": "0.1.0",
+  "websiteUrl": "https://github.com/Muneeb21-hub/legal-mcp-server",
+  "repository": {
+    "url": "https://github.com/Muneeb21-hub/legal-mcp-server",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/muneeb21-hub/legal-mcp-server:v0.1.0",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:8000/mcp"
+      }
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://legal-mcp-server.victorioussky-440b4866.southeastasia.azurecontainerapps.io/mcp",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "description": "API key issued by the maintainer (30 searches/day/key).",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

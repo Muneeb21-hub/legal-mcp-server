@@ -5,6 +5,7 @@
 **A retrieval-only, evidence-gated Model Context Protocol (MCP) server for Pakistani case law.**
 
 [![CI](https://github.com/Muneeb21-hub/legal-mcp-server/actions/workflows/ci.yml/badge.svg)](https://github.com/Muneeb21-hub/legal-mcp-server/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-F59E0B)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
 [![MCP Streamable HTTP](https://img.shields.io/badge/MCP-Streamable%20HTTP-0F172A)](https://modelcontextprotocol.io)
 [![pgvector](https://img.shields.io/badge/PostgreSQL-pgvector%20%2B%20BM25-336791?logo=postgresql&logoColor=white)](src/legal_mcp/db.py)
@@ -376,8 +377,12 @@ See [`.env.example`](.env.example) for the complete template.
 
 ---
 
-## Contributing & Disclaimer
+## License, Privacy, Security & Contributing
 
-Contributions are welcome! Fork the repo, create a feature branch, ensure `ruff check src tests eval` and `pytest -v` pass, and open a Pull Request.
+- **License:** Released under the [MIT License](LICENSE).
+- **Privacy Policy:** See [PRIVACY.md](PRIVACY.md) for data processing, non-logging defaults, and zero third-party AI data sharing.
+- **Security Policy:** See [SECURITY.md](SECURITY.md) for the security model and responsible vulnerability disclosure.
+- **Registry Manifest:** Discovery metadata is published in [server.json](server.json).
+- **Contributing:** Contributions are welcome! Fork the repo, create a feature branch, ensure `ruff check src tests eval` and `pytest -v` pass, and open a Pull Request.
 
 > **Disclaimer:** This project is an open-source information retrieval tool for legal research and AI engineering demonstration. It does **not** constitute legal advice; always verify citations and case status against official Pakistani law reports and court records.

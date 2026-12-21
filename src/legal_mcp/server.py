@@ -8,6 +8,7 @@ from typing import Annotated, Any
 
 import psycopg
 from mcp.server.mcpserver import MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 from pydantic import Field
 from starlette.requests import Request
@@ -23,13 +24,18 @@ from legal_mcp.models import (
     VerifyCitationResult,
 )
 from legal_mcp.retrieval import PostgresLegalRepository
-from legal_mcp.security import ApiKeyAuthenticator, ApiKeyAuthMiddleware
+from legal_mcp.security import (
+    ApiKeyAuthenticator,
+    ApiKeyAuthMiddleware,
+    RateLimitExceededError,
+)
 from legal_mcp.service import LegalResearchService
 
 logging.basicConfig(
     level=logging.INFO,
     format="%(message)s",
 )
+logger = logging.getLogger("legal_mcp")
 
 _READ_ONLY_ANNOTATIONS = ToolAnnotations(
     readOnlyHint=True,
@@ -104,6 +110,7 @@ def create_mcp_server(service: LegalResearchService) -> MCPServer:
             "court judgments (pgvector + PostgreSQL BM25, RRF k=60, local nomic-embed-text)."
         ),
         instructions=SERVER_INSTRUCTIONS,
+        website_url="https://github.com/Muneeb21-hub/legal-mcp-server",
         version=__version__,
     )
 
@@ -141,7 +148,23 @@ def create_mcp_server(service: LegalResearchService) -> MCPServer:
             ),
         ] = 5,
     ) -> SearchJudgmentsResult:
-        return service.search_judgments(query=query, court=court, year=year, limit=limit)
+        try:
+            cleaned_query = (query or "").strip()
+            if not cleaned_query:
+                raise ValueError("Search query must be a non-empty string.")
+            return service.search_judgments(
+                query=cleaned_query,
+                court=court,
+                year=year,
+                limit=limit,
+            )
+        except (ValueError, RateLimitExceededError) as exc:
+            raise ToolError(str(exc)) from exc
+        except (psycopg.Error, OSError, RuntimeError) as exc:
+            logger.warning("Tool search_judgments backend error: %s", type(exc).__name__)
+            raise ToolError(
+                "Legal research backend temporarily unavailable. Please retry shortly."
+            ) from None
 
     @mcp.tool(
         name="get_judgment",
@@ -159,7 +182,18 @@ def create_mcp_server(service: LegalResearchService) -> MCPServer:
             Field(description="Judgment citation (e.g. 'PLD 2011 SC 181'), case number, or ID."),
         ],
     ) -> GetJudgmentResult:
-        return service.get_judgment(citation_or_id=citation_or_id)
+        try:
+            cleaned = (citation_or_id or "").strip()
+            if not cleaned:
+                raise ValueError("citation_or_id must be a non-empty string.")
+            return service.get_judgment(citation_or_id=cleaned)
+        except (ValueError, RateLimitExceededError) as exc:
+            raise ToolError(str(exc)) from exc
+        except (psycopg.Error, OSError, RuntimeError) as exc:
+            logger.warning("Tool get_judgment backend error: %s", type(exc).__name__)
+            raise ToolError(
+                "Legal research backend temporarily unavailable. Please retry shortly."
+            ) from None
 
     @mcp.tool(
         name="verify_citation",
@@ -177,7 +211,18 @@ def create_mcp_server(service: LegalResearchService) -> MCPServer:
             Field(description="Citation string to verify, e.g. 'PLD 2011 SC 181' or '2024 CLC 1648'."),
         ],
     ) -> VerifyCitationResult:
-        return service.verify_citation(citation=citation)
+        try:
+            cleaned = (citation or "").strip()
+            if not cleaned:
+                raise ValueError("citation must be a non-empty string.")
+            return service.verify_citation(citation=cleaned)
+        except (ValueError, RateLimitExceededError) as exc:
+            raise ToolError(str(exc)) from exc
+        except (psycopg.Error, OSError, RuntimeError) as exc:
+            logger.warning("Tool verify_citation backend error: %s", type(exc).__name__)
+            raise ToolError(
+                "Legal research backend temporarily unavailable. Please retry shortly."
+            ) from None
 
     @mcp.tool(
         name="check_overruled",
@@ -195,7 +240,18 @@ def create_mcp_server(service: LegalResearchService) -> MCPServer:
             Field(description="Judgment citation, case number, or internal ID to check."),
         ],
     ) -> CheckOverruledResult:
-        return service.check_overruled(citation_or_id=citation_or_id)
+        try:
+            cleaned = (citation_or_id or "").strip()
+            if not cleaned:
+                raise ValueError("citation_or_id must be a non-empty string.")
+            return service.check_overruled(citation_or_id=cleaned)
+        except (ValueError, RateLimitExceededError) as exc:
+            raise ToolError(str(exc)) from exc
+        except (psycopg.Error, OSError, RuntimeError) as exc:
+            logger.warning("Tool check_overruled backend error: %s", type(exc).__name__)
+            raise ToolError(
+                "Legal research backend temporarily unavailable. Please retry shortly."
+            ) from None
 
     @mcp.custom_route("/health", methods=["GET"])
     async def health(_: Request) -> JSONResponse:

@@ -6,8 +6,10 @@ import hashlib
 import json
 import logging
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
 from typing import Any
 
+import psycopg
 import pytest
 from starlette.testclient import TestClient
 
@@ -501,3 +503,59 @@ def test_rrf_evidence_score_snippet_and_status_helpers() -> None:
     assert classify_overruled_status("") == "unknown"
     assert classify_overruled_status("active") == "good_law"
     assert classify_overruled_status("Overruled") == "overruled"
+
+
+def test_tool_handlers_sanitize_database_errors() -> None:
+    class BrokenRepo(FakeLegalRepository):
+        def search_judgments(self, query: str, court: str | None = None, year: int | None = None, limit: int = 5):
+            raise psycopg.OperationalError("internal postgres password host")
+
+        def get_judgment(self, citation_or_id: str):
+            raise psycopg.OperationalError("internal postgres password host")
+
+        def verify_citation(self, citation: str):
+            raise psycopg.OperationalError("internal postgres password host")
+
+        def check_overruled(self, citation_or_id: str):
+            raise psycopg.OperationalError("internal postgres password host")
+
+    settings = Settings(_env_file=None, mcp_api_keys="err-key", daily_rate_limit=30)
+    service = LegalResearchService(repository=BrokenRepo(), settings=settings)
+    client = TestClient(create_app(settings=settings, service=service))
+    headers = _mcp_headers("err-key")
+
+    tool_calls = [
+        ("search_judgments", {"query": "bail"}),
+        ("get_judgment", {"citation_or_id": "PLD 2011 SC 181"}),
+        ("verify_citation", {"citation": "PLD 2011 SC 181"}),
+        ("check_overruled", {"citation_or_id": "PLD 2011 SC 181"}),
+    ]
+    with client:
+        for idx, (tool_name, arguments) in enumerate(tool_calls, start=1):
+            resp = client.post(
+                "/mcp",
+                json={
+                    "jsonrpc": "2.0",
+                    "id": 200 + idx,
+                    "method": "tools/call",
+                    "params": {"name": tool_name, "arguments": arguments},
+                },
+                headers=headers,
+            )
+            assert resp.status_code == 200
+            result = resp.json()["result"]
+            assert result["isError"] is True
+            body_text = json.dumps(result)
+            assert "temporarily unavailable" in body_text
+            assert "internal postgres password host" not in body_text
+
+
+def test_repository_compliance_files_present() -> None:
+    root = Path(__file__).resolve().parent.parent
+    for filename in ("LICENSE", "PRIVACY.md", "SECURITY.md", "server.json"):
+        assert (root / filename).is_file(), f"Missing {filename}"
+
+    manifest = json.loads((root / "server.json").read_text(encoding="utf-8"))
+    assert manifest["name"] == "io.github.Muneeb21-hub/legal-mcp-server"
+    assert manifest["repository"]["source"] == "github"
+    assert manifest["remotes"][0]["type"] == "streamable-http"
