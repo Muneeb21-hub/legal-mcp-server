@@ -10,6 +10,7 @@
 [![pgvector](https://img.shields.io/badge/PostgreSQL-pgvector%20%2B%20BM25-336791?logo=postgresql&logoColor=white)](src/legal_mcp/db.py)
 [![Embeddings](https://img.shields.io/badge/Embeddings-nomic--embed--text--v1.5--Q%20(768d)-10B981)](src/legal_mcp/embeddings.py)
 [![Container](https://img.shields.io/badge/GHCR-legal--mcp--server%3Av0.1.0-2496ED?logo=docker&logoColor=white)](https://github.com/Muneeb21-hub/legal-mcp-server/pkgs/container/legal-mcp-server)
+[![M8ven Score](https://m8ven.ai/badge/mcp/muneeb21-hub-legal-mcp-server-u46j6v?v=f4cf23d7239f6c220a04c18f5789985a)](https://m8ven.ai/mcp/muneeb21-hub-legal-mcp-server-u46j6v?s=readme)
 
 [Overview](#overview) · [Live Server & Request API Key](#live-server--request-an-api-key) · [Quick Connect](#quick-connect) · [Architecture](#architecture) · [Tools Reference](#tools-reference) · [Evaluation](#evaluation--benchmarks) · [Self-Hosting](#self-hosting--local-development)
 
