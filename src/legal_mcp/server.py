@@ -12,7 +12,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 from pydantic import Field
 from starlette.requests import Request
-from starlette.responses import JSONResponse
+from starlette.responses import HTMLResponse, JSONResponse
 
 from legal_mcp import __version__
 from legal_mcp.config import Settings
@@ -110,7 +110,7 @@ def create_mcp_server(service: LegalResearchService) -> MCPServer:
             "court judgments (pgvector + PostgreSQL BM25, RRF k=60, local nomic-embed-text)."
         ),
         instructions=SERVER_INSTRUCTIONS,
-        website_url="https://github.com/Muneeb21-hub/legal-mcp-server",
+        website_url="https://legal-mcp-server.victorioussky-440b4866.southeastasia.azurecontainerapps.io",
         version=__version__,
     )
 
@@ -252,6 +252,30 @@ def create_mcp_server(service: LegalResearchService) -> MCPServer:
             raise ToolError(
                 "Legal research backend temporarily unavailable. Please retry shortly."
             ) from None
+
+    @mcp.custom_route("/", methods=["GET"])
+    async def homepage(_: Request) -> HTMLResponse:
+        repo_url = "https://github.com/Muneeb21-hub/legal-mcp-server"
+        html = f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pakistani Legal Research MCP Server</title>
+</head>
+<body style="font-family:system-ui,sans-serif;max-width:720px;margin:3rem auto;padding:0 1rem;line-height:1.6;">
+  <h1>Pakistani Legal Research MCP Server (v{__version__})</h1>
+  <p>Retrieval-only Model Context Protocol (MCP) Streamable HTTP server over a stratified sample of 1,200 Pakistani court judgments (<code>pgvector</code> + PostgreSQL BM25, RRF <code>k=60</code>, local <code>nomic-embed-text-v1.5-Q</code>).</p>
+  <ul>
+    <li><strong>MCP Endpoint:</strong> <code>/mcp</code> (discovery public; tool calls require <code>X-API-Key</code>)</li>
+    <li><strong>Health Check:</strong> <a href="/health">/health</a></li>
+    <li><strong>Source Repository:</strong> <a href="{repo_url}">{repo_url}</a></li>
+    <li><strong>Privacy Policy:</strong> <a href="{repo_url}/blob/main/PRIVACY.md">PRIVACY.md</a></li>
+    <li><strong>Security Policy:</strong> <a href="{repo_url}/blob/main/SECURITY.md">SECURITY.md</a></li>
+  </ul>
+</body>
+</html>"""
+        return HTMLResponse(html, status_code=200)
 
     @mcp.custom_route("/health", methods=["GET"])
     async def health(_: Request) -> JSONResponse:

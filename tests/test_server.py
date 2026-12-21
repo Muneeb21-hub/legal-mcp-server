@@ -217,35 +217,73 @@ def test_health_and_api_key_auth_enforcement() -> None:
     client, _, _ = _build_test_client(keys_csv=f"plain-key-1,{hashed_entry}")
 
     with client:
+        home_resp = client.get("/")
+        assert home_resp.status_code == 200
+        assert "github.com/Muneeb21-hub/legal-mcp-server" in home_resp.text
+
         health_resp = client.get("/health")
         assert health_resp.status_code == 200
         assert health_resp.json()["status"] == "ok"
         assert health_resp.json()["judgments"] == 1200
 
         list_payload = {"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {}}
+        init_payload = {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "method": "initialize",
+            "params": {
+                "protocolVersion": "2025-03-26",
+                "capabilities": {},
+                "clientInfo": {"name": "test-client", "version": "1.0.0"},
+            },
+        }
+        call_payload = {
+            "jsonrpc": "2.0",
+            "id": 3,
+            "method": "tools/call",
+            "params": {"name": "verify_citation", "arguments": {"citation": "PLD 2011 SC 181"}},
+        }
 
-        no_key = client.post("/mcp", json=list_payload, headers=_mcp_headers())
-        assert no_key.status_code == 401
-
-        bad_key = client.post("/mcp", json=list_payload, headers=_mcp_headers("wrong-key"))
-        assert bad_key.status_code == 401
-
-        ok_plain = client.post("/mcp", json=list_payload, headers=_mcp_headers("plain-key-1"))
-        assert ok_plain.status_code == 200
-        tool_names = {t["name"] for t in ok_plain.json()["result"]["tools"]}
+        # Public MCP discovery succeeds without API key
+        no_key_list = client.post("/mcp", json=list_payload, headers=_mcp_headers())
+        assert no_key_list.status_code == 200
+        tool_names = {t["name"] for t in no_key_list.json()["result"]["tools"]}
         assert tool_names == {
             "search_judgments",
             "get_judgment",
             "verify_citation",
             "check_overruled",
         }
+        no_key_init = client.post("/mcp", json=init_payload, headers=_mcp_headers())
+        assert no_key_init.status_code == 200
+
+        # Invalid API key is rejected even on discovery
+        bad_key = client.post("/mcp", json=list_payload, headers=_mcp_headers("wrong-key"))
+        assert bad_key.status_code == 401
+
+        # Tool calls and JSON-RPC batch arrays require a valid API key
+        no_key_call = client.post("/mcp", json=call_payload, headers=_mcp_headers())
+        assert no_key_call.status_code == 401
+
+        batch_smuggle = client.post(
+            "/mcp",
+            json=[list_payload, call_payload],
+            headers=_mcp_headers(),
+        )
+        assert batch_smuggle.status_code == 401
+
+        # Valid plaintext X-API-Key and sha256: Authorization: Bearer succeed on tools/call
+        ok_plain = client.post("/mcp", json=call_payload, headers=_mcp_headers("plain-key-1"))
+        assert ok_plain.status_code == 200
+        assert ok_plain.json()["result"]["structuredContent"]["exists"] is True
 
         ok_hashed = client.post(
             "/mcp",
-            json=list_payload,
+            json=call_payload,
             headers=_mcp_headers(hashed_secret, bearer=True),
         )
         assert ok_hashed.status_code == 200
+        assert ok_hashed.json()["result"]["structuredContent"]["exists"] is True
 
 
 def test_mcp_tool_contracts_refusal_and_caching_over_http() -> None:

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "legal-mcp-server"
-version = "0.1.0"
+version = "0.1.1"
 description = "Retrieval-only Pakistani Legal Research MCP Server using pgvector hybrid search (nomic-embed-text + Postgres BM25, RRF k=60)."
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -35,7 +35,7 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/Muneeb21-hub/legal-mcp-server"
+Homepage = "https://legal-mcp-server.victorioussky-440b4866.southeastasia.azurecontainerapps.io"
 Repository = "https://github.com/Muneeb21-hub/legal-mcp-server"
 Issues = "https://github.com/Muneeb21-hub/legal-mcp-server/issues"
 Privacy = "https://github.com/Muneeb21-hub/legal-mcp-server/blob/main/PRIVACY.md"

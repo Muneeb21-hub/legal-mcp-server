@@ -5,7 +5,7 @@ from legal_mcp.config import Settings
 
 
 def test_version_defined() -> None:
-    assert legal_mcp.__version__ == "0.1.0"
+    assert legal_mcp.__version__ == "0.1.1"
 
 
 def test_runtime_settings_defaults_and_isolation() -> None:

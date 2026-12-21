@@ -183,12 +183,48 @@ def _extract_api_key(headers: list[tuple[bytes, bytes]]) -> str | None:
     return None
 
 
+_PUBLIC_DISCOVERY_METHODS = frozenset(
+    {"initialize", "notifications/initialized", "ping", "tools/list"}
+)
+_MAX_DISCOVERY_BODY_BYTES = 4096
+
+
+def _is_public_discovery_payload(body: bytes) -> bool:
+    """Return True only for single JSON-RPC MCP discovery requests (no batches)."""
+    try:
+        payload = json.loads(body.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return False
+    if not isinstance(payload, dict):
+        return False
+    method = payload.get("method")
+    return isinstance(method, str) and method in _PUBLIC_DISCOVERY_METHODS
+
+
 class ApiKeyAuthMiddleware:
-    """Pure ASGI middleware enforcing API-key auth on all non-/health endpoints."""
+    """Pure ASGI middleware allowing public /health, /, and MCP discovery while protecting calls."""
 
     def __init__(self, app: Any, authenticator: ApiKeyAuthenticator) -> None:
         self.app = app
         self.authenticator = authenticator
+
+    @staticmethod
+    async def _send_unauthorized(send: Any) -> None:
+        body = json.dumps(
+            {"error": "unauthorized", "detail": "Missing or invalid API key."}
+        ).encode("utf-8")
+        await send(
+            {
+                "type": "http.response.start",
+                "status": 401,
+                "headers": [
+                    (b"content-type", b"application/json"),
+                    (b"content-length", str(len(body)).encode("ascii")),
+                    (b"www-authenticate", b"Bearer"),
+                ],
+            }
+        )
+        await send({"type": "http.response.body", "body": body})
 
     async def __call__(self, scope: dict[str, Any], receive: Any, send: Any) -> None:
         if scope["type"] != "http":
@@ -197,28 +233,58 @@ class ApiKeyAuthMiddleware:
 
         path = scope.get("path", "")
         method = scope.get("method", "GET").upper()
-        if path == "/health" and method == "GET":
+        if path in {"/health", "/"} and method == "GET":
             await self.app(scope, receive, send)
             return
 
         raw_key = _extract_api_key(scope.get("headers") or [])
+        if raw_key is None:
+            if path == "/mcp" and method == "POST":
+                chunks: list[bytes] = []
+                total = 0
+                exceeded = False
+                while True:
+                    message = await receive()
+                    if message.get("type") != "http.request":
+                        break
+                    chunk = message.get("body", b"")
+                    total += len(chunk)
+                    if total > _MAX_DISCOVERY_BODY_BYTES:
+                        exceeded = True
+                        break
+                    chunks.append(chunk)
+                    if not message.get("more_body", False):
+                        break
+
+                if not exceeded:
+                    buffered = b"".join(chunks)
+                    if _is_public_discovery_payload(buffered):
+                        replayed = False
+
+                        async def replay_receive() -> dict[str, Any]:
+                            nonlocal replayed
+                            if not replayed:
+                                replayed = True
+                                return {
+                                    "type": "http.request",
+                                    "body": buffered,
+                                    "more_body": False,
+                                }
+                            return await receive()
+
+                        token = current_key_id.set("discovery")
+                        try:
+                            await self.app(scope, replay_receive, send)
+                        finally:
+                            current_key_id.reset(token)
+                        return
+
+            await self._send_unauthorized(send)
+            return
+
         key_id = self.authenticator.authenticate(raw_key)
         if key_id is None:
-            body = json.dumps(
-                {"error": "unauthorized", "detail": "Missing or invalid API key."}
-            ).encode("utf-8")
-            await send(
-                {
-                    "type": "http.response.start",
-                    "status": 401,
-                    "headers": [
-                        (b"content-type", b"application/json"),
-                        (b"content-length", str(len(body)).encode("ascii")),
-                        (b"www-authenticate", b"Bearer"),
-                    ],
-                }
-            )
-            await send({"type": "http.response.body", "body": body})
+            await self._send_unauthorized(send)
             return
 
         token = current_key_id.set(key_id)
